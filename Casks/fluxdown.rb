@@ -5,8 +5,7 @@ cask "fluxdown" do
   sha256 arm:   "197d6d8238518bceeddbfc5f6ae264ee4c147976de3ea64166b5287303c8bb97",
          intel: "ab601685e4508dd920b895e4191691b69ff3625da916a328b19010f786f75910"
 
-  url "https://github.com/zerx-lab/FluxDown/releases/download/v#{version}/FluxDown-#{version}-macos-#{arch}.dmg",
-      verified: "github.com/zerx-lab/FluxDown/"
+  url "https://github.com/zerx-lab/FluxDown/releases/download/v#{version}/FluxDown-#{version}-macos-#{arch}.dmg"
   name "FluxDown"
   desc "Multi-protocol download manager"
   homepage "https://fluxdown.com/"

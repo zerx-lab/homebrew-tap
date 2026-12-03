@@ -17,6 +17,7 @@ cask "fluxdown" do
   end
 
   auto_updates true
+  depends_on :macos
 
   app "FluxDown.app"
 

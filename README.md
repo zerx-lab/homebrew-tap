@@ -3,6 +3,7 @@
 Homebrew tap for [FluxDown](https://fluxdown.com/).
 
 ```sh
+brew trust zerx-lab/tap   # newer Homebrew requires trusting third-party taps
 brew install --cask zerx-lab/tap/fluxdown
 ```
 

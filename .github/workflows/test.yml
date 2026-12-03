@@ -1,0 +1,33 @@
+name: Test cask
+
+on:
+  push:
+    paths: ["Casks/**", ".github/workflows/test.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repo)/Library/Taps/zerx-lab"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repo)/Library/Taps/zerx-lab/homebrew-tap"
+          brew trust zerx-lab/tap || true
+      - run: brew style --cask zerx-lab/tap/fluxdown
+      - run: brew audit --cask --strict --online zerx-lab/tap/fluxdown
+      - run: brew install --cask zerx-lab/tap/fluxdown
+      - name: Verify install
+        run: |
+          test -d /Applications/FluxDown.app
+          codesign --verify --deep --strict /Applications/FluxDown.app
+          spctl --assess --type execute -v /Applications/FluxDown.app
+      - run: brew uninstall --cask zerx-lab/tap/fluxdown
+      - run: test ! -e /Applications/FluxDown.app
